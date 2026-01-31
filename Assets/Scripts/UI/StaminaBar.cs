@@ -3,9 +3,11 @@ using UnityEngine.UI;
 using System.Collections;
 
 
+
+
 public class StaminaBar : MonoBehaviour
 {
-    
+
     public Slider staminaSlider;
 
     public float maxStamina = 100;
@@ -28,6 +30,7 @@ public class StaminaBar : MonoBehaviour
         staminaSlider.value = maxStamina;
     }
 
+
     public void UseStamina(float amount)
     {
         if (currentStamina - amount >= 0)
@@ -36,6 +39,7 @@ public class StaminaBar : MonoBehaviour
             if (myCoroutineLosing != null)
             {
                 StopCoroutine(myCoroutineLosing);
+                
             }
             //co-rutinas
             //iniciar corutina para perder stamina
@@ -44,15 +48,22 @@ public class StaminaBar : MonoBehaviour
             if (myCoroutineRegenerate != null)
             {
                 StopCoroutine(myCoroutineRegenerate);
+
             }
-            myCoroutineRegenerate = StartCoroutine(RegenerateStaminaCoroutine(amount));
+            else {
+
+                
+                myCoroutineRegenerate = StartCoroutine(RegenerateStaminaCoroutine(amount)); }
+            
         }
         else
         {
+           
             Debug.Log("No hay stamina");
             FindObjectOfType<PlayerMovement>().isSprinting = false;
         }
     }
+
 
     private IEnumerator LosingStaminaCoroutine(float amount)
     {
