@@ -5362,8 +5362,8 @@ MonoBehaviour:
   playerBody: {fileID: 1713149507}
   camera: {fileID: 1746852064}
   cameraPivot: {fileID: 1746852064}
-  anguloBalanceo: 30
-  suavizado: 12
+  anguloBalanceo: 5
+  suavizado: 20
 --- !u!1 &1753903686
 GameObject:
   m_ObjectHideFlags: 0
