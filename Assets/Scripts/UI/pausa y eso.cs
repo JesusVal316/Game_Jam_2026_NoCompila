@@ -18,6 +18,7 @@ public class pausayeso : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Escape))
         {
+            Cursor.lockState = CursorLockMode.None;
             // Un solo punto de control para cambiar estado
             TogglePausa();
             nextToggleTime = Time.unscaledTime + toggleCooldown;
